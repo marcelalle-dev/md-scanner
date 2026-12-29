@@ -106,6 +106,10 @@ backend/      serveur Cloudflare Workers (assistant IA, vérification des achats
 
 Détails : [docs/security.md](docs/security.md) et [docs/api.md](docs/api.md).
 
+## Historique du dépôt
+
+MD SCANNER a été développé hors de GitHub, puis publié d'un seul tenant le 27 novembre 2026, avec un assistant de programmation IA crédité comme co-auteur de chaque commit. J'ai défini les fonctionnalités, l'architecture et les exigences de sécurité, puis relu le code et fait passer les tests en intégration continue. C'est aussi une démonstration de ma façon de travailler : concevoir la solution, piloter l'IA, vérifier le résultat.
+
 ## Summary in English
 
 MD SCANNER is an offline-first Android document scanner built with Flutter (Clean Architecture, Riverpod, SQLite). It captures documents with edge detection, builds multi-page PDFs, runs on-device OCR, reads and generates QR codes, provides 12 PDF tools and stores sensitive files in an encrypted vault (AES-256-GCM, Argon2id PIN, Android Keystore). An optional AI assistant goes through a Cloudflare Workers relay to the Claude API, with explicit consent and usage quotas. Status: 356 automated tests and 93 backend tests pass on a development machine, the APK builds in CI, but the app has not yet been tested on a real device, the backend has never been deployed and the app is not published on Google Play.
