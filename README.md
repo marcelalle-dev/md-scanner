@@ -4,6 +4,14 @@ Application Android de numérisation et de gestion documentaire, éditée par **
 
 MD SCANNER transforme un smartphone en scanner de documents : capture avec détection des bords, PDF multipages, OCR, QR codes, boîte à outils PDF, bibliothèque locale et coffre-fort chiffré. Les fonctions de numérisation, PDF, OCR, codes et coffre-fort fonctionnent hors connexion.
 
+> Conçu et développé par **Marcel ALLE**, concepteur de solutions numériques · [Portfolio](https://marcelalle.is-a.dev) · [Profil GitHub](https://github.com/marcelalle-dev)
+
+| Accueil | Scanner | Outils PDF | Coffre-fort |
+| --- | --- | --- | --- |
+| ![Accueil](docs/screenshots/02-accueil.png) | ![Scanner](docs/screenshots/03-scanner.png) | ![Outils](docs/screenshots/04-outils.png) | ![Coffre-fort](docs/screenshots/08-coffre-fort.png) |
+
+Autres captures : [introduction](docs/screenshots/01-introduction.png), [documents](docs/screenshots/05-documents.png), [générateur de QR](docs/screenshots/07-generateur-qr.png), [signature PDF](docs/screenshots/09-signature-pdf.png), [thème sombre](docs/screenshots/10-documents-sombre.png).
+
 | Élément | Valeur |
 | --- | --- |
 | Package Android | `dev.marcelalle.mdscanner` |
@@ -48,7 +56,6 @@ Cette section fait foi.
 
 ### Non réalisé
 
-- Placement libre de la signature et du texte sur la page (positions prédéfinies seulement).
 - Tests d'intégration sur appareil et tests de performance.
 
 L'application n'est **pas publiée** sur Google Play.
@@ -89,6 +96,19 @@ backend/      serveur Cloudflare Workers (assistant IA, vérification des achats
 - [API du backend](docs/api.md)
 - [Publication sur Google Play](docs/google-play-release.md)
 - [Conventions de développement](CONTRIBUTING.md)
+
+## Sécurité et IA en bref
+
+- **Coffre-fort** : fichiers chiffrés en AES-256-GCM par blocs de 1 Mio ; chaque bloc authentifie l'en-tête, son rang et la fin du fichier, donc une modification, une permutation ou une troncature est détectée.
+- **Code PIN** : jamais stocké, seule une empreinte Argon2id salée est conservée dans le stockage adossé à l'Android Keystore ; tentatives limitées avec blocage croissant jusqu'à 15 minutes.
+- **Appareil** : stockage privé, chemins contrôlés contre la sortie de dossier et le « zip-slip », captures d'écran bloquées sur le coffre, sauvegarde automatique Android désactivée.
+- **Assistant IA** : sept tâches (résumé, résumé de section, questions-réponses, extraction de dates et montants, traduction, fiches de révision, analyse de documents administratifs) passent par un relais Cloudflare Workers vers l'API Claude, seulement après consentement explicite, avec quotas par utilisateur et budget global.
+
+Détails : [docs/security.md](docs/security.md) et [docs/api.md](docs/api.md).
+
+## Summary in English
+
+MD SCANNER is an offline-first Android document scanner built with Flutter (Clean Architecture, Riverpod, SQLite). It captures documents with edge detection, builds multi-page PDFs, runs on-device OCR, reads and generates QR codes, provides 12 PDF tools and stores sensitive files in an encrypted vault (AES-256-GCM, Argon2id PIN, Android Keystore). An optional AI assistant goes through a Cloudflare Workers relay to the Claude API, with explicit consent and usage quotas. Status: 356 automated tests and 93 backend tests pass on a development machine, the APK builds in CI, but the app has not yet been tested on a real device, the backend has never been deployed and the app is not published on Google Play.
 
 ## Licence
 
