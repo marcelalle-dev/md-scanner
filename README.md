@@ -4,7 +4,7 @@ Application Android de numérisation et de gestion documentaire, éditée par **
 
 MD SCANNER transforme un smartphone en scanner de documents : capture avec détection des bords, PDF multipages, OCR, QR codes, boîte à outils PDF, bibliothèque locale et coffre-fort chiffré. Les fonctions de numérisation, PDF, OCR, codes et coffre-fort fonctionnent hors connexion.
 
-> Conçu et développé par **Marcel ALLE**, concepteur de solutions numériques · [Portfolio](https://marcelalle.is-a.dev) · [Profil GitHub](https://github.com/marcelalle-dev)
+> Conçu et développé par **Marcel ALLE**, Architecte de Solutions Numériques Sécurisées & IA | Freelance · [Portfolio](https://marcelalle.is-a.dev) · [Profil GitHub](https://github.com/marcelalle-dev)
 
 | Accueil | Scanner | Outils PDF | Coffre-fort |
 | --- | --- | --- | --- |
