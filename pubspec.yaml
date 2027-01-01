@@ -43,7 +43,7 @@ dependencies:
   # PDF
   pdfrx: ^2.4.8
   pdf: ^3.13.1
-  printing: ^5.15.1
+  printing: ^6.0.0
   pdf_document: ^16.2.0
 
   # Export DOCX
