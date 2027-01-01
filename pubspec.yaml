@@ -69,7 +69,7 @@ dependencies:
   connectivity_plus: ^7.3.2
   package_info_plus: ^10.2.2
   http: ^1.6.0
-  cupertino_icons: ^1.0.8
+  cupertino_icons: ^2.0.0
   barcode: ^2.2.9
   qr: ^3.0.3
   pdfrx_engine: ^0.4.7
